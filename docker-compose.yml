@@ -24,11 +24,15 @@ services:
       JWT_SECRET: ${JWT_SECRET:-dev-secret-change-in-production}
       JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES:-1440}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+      UPLOAD_DIR: /app/uploads
+      API_PUBLIC_URL: ${API_PUBLIC_URL:-http://localhost:8000}
     depends_on:
       postgres:
         condition: service_healthy
     volumes:
       - ./backend/app:/app/app
+      - upload_data:/app/uploads
 
 volumes:
   postgres_data:
+  upload_data:

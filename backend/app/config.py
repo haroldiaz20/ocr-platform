@@ -8,6 +8,9 @@ class Settings(BaseSettings):
     jwt_secret: str = "dev-secret-change-in-production"
     jwt_expire_minutes: int = 1440
     cors_origins: str = "http://localhost:5173"
+    upload_dir: str = "uploads"
+    max_upload_size_mb: int = 10
+    api_public_url: str = "http://localhost:8000"
 
     @property
     def cors_origin_list(self) -> list[str]:

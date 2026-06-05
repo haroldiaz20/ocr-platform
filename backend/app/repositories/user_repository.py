@@ -18,9 +18,19 @@ class UserRepository:
         result = await self.db.execute(select(User).where(User.email == email))
         return result.scalar_one_or_none()
 
-    async def create(self, email: str, password_hash: str) -> User:
-        user = User(email=email, password_hash=password_hash)
+    async def create(self, email: str, password_hash: str, name: str | None = None) -> User:
+        user = User(email=email, password_hash=password_hash, name=name)
         self.db.add(user)
+        await self.db.commit()
+        await self.db.refresh(user)
+        return user
+
+    async def update_credentials(
+        self, user: User, password_hash: str, name: str | None = None
+    ) -> User:
+        user.password_hash = password_hash
+        if name is not None:
+            user.name = name
         await self.db.commit()
         await self.db.refresh(user)
         return user

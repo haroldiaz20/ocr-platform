@@ -16,6 +16,7 @@ class LoginRequest(BaseModel):
 
 class UserResponse(BaseModel):
     id: uuid.UUID
+    name: str | None = None
     email: EmailStr
     created_at: datetime
 
